@@ -6,17 +6,17 @@ let students = [
 let isRunning = true;
 
 while (isRunning) {
-    let menu = "--- STUDENT MANAGEMENT SYSTEM ---\n";
-    menu += "1. Create Student\n";
-    menu += "2. Read All Students\n";
-    menu += "3. Filter Scholarship (GPA > 8.0)\n";
-    menu += "4. Update Student Profile\n";
-    menu += "5. Delete Record\n";
-    menu += "6. Compliance Verification\n";
-    menu += "7. Academic Statistics (Average GPA)\n";
-    menu += "8. Data Normalization (UPPERCASE)\n";
-    menu += "0. Exit\n";
-    menu += "Your choice:";
+    let menu = `--- STUDENT MANAGEMENT SYSTEM ---
+1. Create Student
+2. Read All Students
+3. Filter Scholarship (GPA > 8.0)
+4. Update Student Profile
+5. Delete Record
+6. Compliance Verification
+7. Academic Statistics (Average GPA)
+8. Data Normalization (UPPERCASE)
+0. Exit
+Your choice:`;
 
     let choice = prompt(menu);
 
@@ -32,53 +32,47 @@ while (isRunning) {
                 newId = students[students.length - 1].id + 1;
             }
 
-            let newStudent = {
-                id: newId,
-                name: name,
-                age: age,
-                gpa: gpa,
-                status: status
-            };
+            let newStudent = { id: newId, name: name, age: age, gpa: gpa, status: status };
             students.push(newStudent);
-            alert("Success!");
+            alert(`Đã thêm thành công sinh viên: ${name} (ID: ${newId})`);
             break;
 
         case "2":
             let list = "--- ALL STUDENTS ---\n";
             for (let i = 0; i < students.length; i++) {
                 let s = students[i];
-                list += `ID: ${s.id} | Name: ${s.name} | Age: ${s.age} | GPA: ${s.gpa} | Status: ${s.status}\n`;
+                list += `Mã ${s.id} - ${s.name} | Tuổi: ${s.age} | GPA: ${s.gpa} | Trạng thái: ${s.status}\n`;
             }
             alert(list);
             break;
 
         case "3":
-            let scholarshipInfo = "--- SCHOLARSHIP CANDIDATES ---\n";
+            let scholarshipInfo = "--- DANH SÁCH HỌC BỔNG ---\n";
             for (let i = 0; i < students.length; i++) {
                 if (students[i].gpa > 8.0) {
-                    scholarshipInfo += `- ${students[i].name} (${students[i].gpa})\n`;
+                    scholarshipInfo += `+ ${students[i].name} (Điểm: ${students[i].gpa})\n`;
                 }
             }
             alert(scholarshipInfo);
             break;
 
         case "4":
-            let updateId = Number(prompt("Enter ID to update:"));
+            let updateId = Number(prompt("Nhập ID cần cập nhật:"));
             let foundUpdate = false;
             for (let i = 0; i < students.length; i++) {
                 if (students[i].id === updateId) {
-                    students[i].name = prompt("New Name:", students[i].name);
-                    students[i].gpa = Number(prompt("New GPA:", students[i].gpa));
+                    students[i].name = prompt(`Tên hiện tại (${students[i].name}), nhập tên mới:`, students[i].name);
+                    students[i].gpa = Number(prompt(`GPA hiện tại (${students[i].gpa}), nhập GPA mới:`, students[i].gpa));
                     foundUpdate = true;
-                    alert("Updated!");
+                    alert(`Đã cập nhật thông tin cho sinh viên ID ${updateId}`);
                     break;
                 }
             }
-            if (!foundUpdate) alert("Not found!");
+            if (!foundUpdate) alert("Không tìm thấy ID!");
             break;
 
         case "5":
-            let deleteId = Number(prompt("Enter ID to delete:"));
+            let deleteId = Number(prompt("Nhập ID cần xóa:"));
             let deleteIndex = -1;
             for (let i = 0; i < students.length; i++) {
                 if (students[i].id === deleteId) {
@@ -87,10 +81,11 @@ while (isRunning) {
                 }
             }
             if (deleteIndex !== -1) {
+                let removedName = students[deleteIndex].name;
                 students.splice(deleteIndex, 1);
-                alert("Deleted!");
+                alert(`Đã xóa sinh viên: ${removedName}`);
             } else {
-                alert("Not found!");
+                alert("Không tìm thấy ID!");
             }
             break;
 
@@ -102,7 +97,6 @@ while (isRunning) {
                     break;
                 }
             }
-
             let isAllActive = true;
             for (let i = 0; i < students.length; i++) {
                 if (students[i].status !== "active") {
@@ -110,7 +104,7 @@ while (isRunning) {
                     break;
                 }
             }
-            alert(`Has Student < 18: ${hasUnder18}\nAll Active: ${isAllActive}`);
+            alert(`Có sinh viên dưới 18: ${hasUnder18 ? "Có" : "Không"}\nTất cả đang hoạt động: ${isAllActive ? "Đúng" : "Sai"}`);
             break;
 
         case "7":
@@ -118,37 +112,34 @@ while (isRunning) {
             for (let i = 0; i < students.length; i++) {
                 sumGpa = sumGpa + students[i].gpa;
             }
-            let average = 0;
-            if (students.length > 0) {
-                average = sumGpa / students.length;
-            }
-            alert(`Average GPA: ${average.toFixed(2)}`);
+            let avg = students.length > 0 ? (sumGpa / students.length).toFixed(2) : 0;
+            alert(`Điểm GPA trung bình của ${students.length} sinh viên là: ${avg}`);
             break;
 
         case "8":
-            let upperStudents = [];
+            let upperList = [];
             for (let i = 0; i < students.length; i++) {
                 let s = students[i];
-                let copyStudent = {
+                let newObj = {
                     id: s.id,
                     name: s.name.toUpperCase(),
                     age: s.age,
                     gpa: s.gpa,
                     status: s.status
                 };
-                upperStudents.push(copyStudent);
+                upperList.push(newObj);
             }
-            console.log("Normalized List (UPPERCASE):", upperStudents);
-            alert("Normalized data sent to Console!");
+            console.log("Danh sách đã chuẩn hóa:", upperList);
+            alert("Đã chuẩn hóa tên in hoa. Kiểm tra Console (F12) để xem kết quả.");
             break;
 
         case "0":
             isRunning = false;
-            alert("Goodbye!");
+            alert("Đã thoát chương trình!");
             break;
 
         default:
-            alert("Invalid choice!");
+            alert("Lựa chọn không hợp lệ!");
             break;
     }
 }
